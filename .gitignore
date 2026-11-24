@@ -1,6 +1,6 @@
 bin/
 build/
-lib/
+# lib/
 
 # Compiled objects and dependencies
 *.o
