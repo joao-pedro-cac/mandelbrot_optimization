@@ -64,6 +64,7 @@ unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_m
     }
 
     // Fill the Mandelbrot set array
+    #pragma omp parallel for schedule(static)
     for (unsigned int j = 0; j < height; j++)
     {
         for (unsigned int i = 0; i < width; i++)
