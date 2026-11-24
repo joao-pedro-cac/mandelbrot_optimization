@@ -67,10 +67,12 @@ file(
 	./include/*.h
 )
 
+find_package(OpenMP REQUIRED)
 add_executable(mandelbrot ${source_files} ${header_files})
+target_link_libraries(mandelbrot PUBLIC OpenMP::OpenMP_C)
 
 if (WIN32)
-	target_link_libraries(mandelbrot ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY})
+	target_link_libraries(mandelbrot PUBLIC ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY})
 else()
-	target_link_libraries(mandelbrot ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY} m)
+	target_link_libraries(mandelbrot PUBLIC ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY} m)
 endif()
