@@ -70,6 +70,10 @@ file(
 find_package(OpenMP REQUIRED)
 add_executable(mandelbrot ${source_files} ${header_files})
 target_link_libraries(mandelbrot PUBLIC OpenMP::OpenMP_C)
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+	# Some MinGW FindOpenMP results add -fopenmp only while compiling, not linking.
+	target_link_libraries(mandelbrot PUBLIC gomp)
+endif()
 
 if (WIN32)
 	target_link_libraries(mandelbrot PUBLIC ${SDL2_LIBRARY} ${SDL2TTF_LIBRARY})
