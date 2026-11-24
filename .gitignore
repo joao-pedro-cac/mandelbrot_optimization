@@ -30,3 +30,5 @@ core.*
 *.swp
 *.swo
 
+# Other files
+md5_original.txt
