@@ -7,7 +7,12 @@
 
 #ifndef MANDELBROT_H
 #define MANDELBROT_H
-#include <complex.h>
+
+typedef struct
+{
+  double real;
+  double imag;
+} MandelbrotComplex;
 
 /**
  * @brief Computes the number of iterations for a given complex number c in the Mandelbrot set.
@@ -21,8 +26,10 @@
  * @param max_iter The maximum number of iterations to perform.
  * @return The number of iterations before the sequence diverges, or max_iter if it doesn't diverge.
  */
+#if defined(__GNUC__)
 __attribute__((no_instrument_function))
-unsigned int mandelbrot(complex double c, unsigned int max_iter);
+#endif
+unsigned int mandelbrot(MandelbrotComplex c, unsigned int max_iter);
 
 /**
  * @brief Fills an array with the Mandelbrot set values for a given region of the complex plane.
@@ -77,7 +84,7 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
  */
 typedef struct
 {
-  double complex center; /// The center of the region in the complex plane.
+  MandelbrotComplex center; /// The center of the region in the complex plane.
   double length;         /// The length of the region in the complex plane.
   unsigned int steps;    /// The number of steps to take to reach the next point in the trajectory.
 } TrajectoryPoint;

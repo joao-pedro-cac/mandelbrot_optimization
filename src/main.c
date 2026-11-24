@@ -41,17 +41,18 @@ int main(int argc, char *argv[])
         unsigned int step;
         for (step = 0; step < destination->steps && !stopThreads; step++)
         {
-
             // Progression to next waypoint
             double ratio = (double)step / (double)destination->steps;
 
             // Compute current mandelbrot settings
-            complex double center = (destination->center - origin->center) * ratio + origin->center;
+            MandelbrotComplex center = {
+                (destination->center.real - origin->center.real) * ratio + origin->center.real,
+                (destination->center.imag - origin->center.imag) * ratio + origin->center.imag};
             double delta = (destination->length - origin->length) * ratio + origin->length;
-            double xMin = creal(center) - delta / 2;
-            double xMax = creal(center) + delta / 2;
-            double yMin = cimag(center) - delta / 2;
-            double yMax = cimag(center) + delta / 2;
+            double xMin = center.real - delta / 2;
+            double xMax = center.real + delta / 2;
+            double yMin = center.imag - delta / 2;
+            double yMax = center.imag + delta / 2;
 
             // Compute mandelbrot
             unsigned int *mandelbrot_set = fillMandelbrot(DISPLAY_H, DISPLAY_W, xMin, xMax, yMin, yMax, MAX_ITER);
