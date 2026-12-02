@@ -64,7 +64,8 @@ unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_m
     }
 
     // Fill the Mandelbrot set array
-    #pragma omp parallel for schedule(dynamic)
+    // #pragma omp parallel loop collapse(2)
+    #pragma omp parallel for collapse(2) schedule(dynamic, 16)
     for (unsigned int j = 0; j < height; j++)
     {
         for (unsigned int i = 0; i < width; i++)
@@ -97,7 +98,8 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
 
     // Fill the YUV image based on the Mandelbrot set values
     // Scan the pixels in 2x2 blocks to compute U and V values
-    #pragma omp parallel for schedule(dynamic, 1)
+    // #pragma omp parallel for schedule(dynamic, 1)
+    #pragma omp parallel for collapse(2) schedule(dynamic, 16)
     for (unsigned int j = 0; j < height; j += 2)
     {
         for (unsigned int i = 0; i < width; i += 2)
