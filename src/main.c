@@ -28,6 +28,9 @@ int main(int argc, char *argv[])
 
     unsigned int originIndex = 0;
     unsigned int destinationIndex = 1;
+    
+    // unsigned int *mandelbrot_set = (unsigned int *)malloc(DISPLAY_W * DISPLAY_H * sizeof(unsigned int));
+
     while (!stopThreads)
     {
         // Get current origin and destination
@@ -54,7 +57,8 @@ int main(int argc, char *argv[])
             double yMax = cimag(center) + delta / 2;
 
             // Compute mandelbrot
-            unsigned int *mandelbrot_set = fillMandelbrot(DISPLAY_H, DISPLAY_W, xMin, xMax, yMin, yMax, MAX_ITER);
+            unsigned int *mandelbrot_set = fillMandelbrot(DISPLAY_W, DISPLAY_H, xMin, xMax, yMin, yMax, MAX_ITER);
+            // fillMandelbrotNoMalloc(&mandelbrot_set, DISPLAY_H, DISPLAY_W, xMin, xMax, yMin, yMax, MAX_ITER);
 
             // Compute MD5
             MD5_Update(DISPLAY_H * DISPLAY_W * sizeof(unsigned int), mandelbrot_set);
@@ -80,6 +84,9 @@ int main(int argc, char *argv[])
         originIndex = (originIndex + 1) % trajectoryLength;
         destinationIndex = (destinationIndex + 1) % trajectoryLength;
     }
+
+    // free(mandelbrot_set);
+
 
     // Finalize display
     yuvFinalize(0);
