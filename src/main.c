@@ -85,6 +85,7 @@ int main(int argc, char *argv[])
         destinationIndex = (destinationIndex + 1) % trajectoryLength;
     }
 
+    
     yuvFinalize(0);
     return 0;
 }

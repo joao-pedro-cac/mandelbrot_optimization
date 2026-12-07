@@ -145,6 +145,7 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set,
             v_plane[(j / 2) * (width / 2) + (i / 2)] = (unsigned char)(v_val / 4);
         }
     }
-
     return yuv_image;
+
+    
 }
