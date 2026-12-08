@@ -30,14 +30,20 @@ TrajectoryPoint trajectory[] = {
     {-1.00 + 0.25 * I, 0.5, 50},
     {-1.00 + 0.3 * I, 0.25, 100}};
 
-unsigned int mandelbrot(complex double c, unsigned int max_iter)
+unsigned int mandelbrot(double c_real, double c_imag, unsigned int max_iter)
 {
-    complex double z = 0.0 + 0.0 * I;
+    double z_real = 0.0; double z_real2 = 0.0;
+    double z_imag = 0.0; double z_imag2 = 0.0;
     unsigned int iter = 0;
 
-    while (cabs(z) <= 2.0 && iter < max_iter)
+    while (z_real2 + z_imag2 <= 4.0 && iter < max_iter)
     {
-        z = z * z + c;
+        z_imag = 2.0 * z_real * z_imag + c_imag;
+        z_real = z_real2 - z_imag2 + c_real;
+
+        z_real2 = z_real * z_real;
+        z_imag2 = z_imag * z_imag;
+
         iter++;
     }
 
@@ -66,7 +72,7 @@ unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_m
     }
 
     // Fill the Mandelbrot set array
-    // #pragma omp parallel for collapse(2) schedule(guided, 2)
+    #pragma omp parallel for collapse(2) schedule(guided, 2)
     for (unsigned int j = 0; j < height; j++)
     {
         // #pragma omp parallel for schedule(dynamic, 1)
@@ -74,8 +80,7 @@ unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_m
         {
             double x = x_min + (x_max - x_min) * i / (width - 1);
             double y = y_min + (y_max - y_min) * j / (height - 1);
-            complex double c = x + y * I;
-            mandelbrot_set[j * width + i] = mandelbrot(c, max_iter);
+            mandelbrot_set[j * width + i] = mandelbrot(x, y, max_iter);
         }
     }
 
@@ -101,7 +106,7 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
     // Fill the YUV image based on the Mandelbrot set values
     // Scan the pixels in 2x2 blocks to compute U and V values
     // #pragma omp parallel for schedule(dynamic, 1)
-    // #pragma omp parallel for collapse(2) schedule(guided, 2)
+    #pragma omp parallel for collapse(2) schedule(guided, 2)
     for (unsigned int j = 0; j < height; j += 2)
     {
         for (unsigned int i = 0; i < width; i += 2)

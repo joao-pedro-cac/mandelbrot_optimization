@@ -22,7 +22,7 @@
  * @return The number of iterations before the sequence diverges, or max_iter if it doesn't diverge.
  */
 __attribute__((no_instrument_function))
-unsigned int mandelbrot(complex double c, unsigned int max_iter);
+unsigned int mandelbrot(double c_real, double c_imag, unsigned int max_iter);
 
 /**
  * @brief Fills an array with the Mandelbrot set values for a given region of the complex plane.
