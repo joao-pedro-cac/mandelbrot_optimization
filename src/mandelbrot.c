@@ -23,12 +23,19 @@ unsigned int trajectoryLength = 5;
 /**
  * @brief Array of trajectory points for exploring the Mandelbrot set.
  */
+// TrajectoryPoint trajectory[] = {
+//     {0.0 + 0.0 * I, 4.0, 100},
+//     {-0.5 + 0.0 * I, 2.0, 50},
+//     {-0.75 + 0.1 * I, 1.0, 50},
+//     {-1.00 + 0.25 * I, 0.5, 50},
+//     {-1.00 + 0.3 * I, 0.25, 100}};
+
 TrajectoryPoint trajectory[] = {
-    {0.0 + 0.0 * I, 4.0, 100},
-    {-0.5 + 0.0 * I, 2.0, 50},
-    {-0.75 + 0.1 * I, 1.0, 50},
-    {-1.00 + 0.25 * I, 0.5, 50},
-    {-1.00 + 0.3 * I, 0.25, 100}};
+    {{0.0 + 0.0}, 4.0, 100},
+    {{-0.5 + 0.0}, 2.0, 50},
+    {{-0.75 + 0.1}, 1.0, 50},
+    {{-1.00 + 0.25}, 0.5, 50},
+    {{-1.00 + 0.3}, 0.25, 100}};
 
 unsigned int mandelbrot(double c_real, double c_imag, unsigned int max_iter)
 {
@@ -82,15 +89,6 @@ unsigned int *fillMandelbrot(unsigned int width, unsigned int height, double x_m
             double y = y_min + (y_max - y_min) * j / (height - 1);
             mandelbrot_set[j * width + i] = mandelbrot(x, y, max_iter);
         }
-        // for (unsigned int i = 0; i < width; i += 2)
-        // {
-        //     double x1 = x_min + (x_max - x_min) * i / (width - 1);
-        //     double y1 = y_min + (y_max - y_min) * j / (height - 1);
-        //     double x2 = x_min + (x_max - x_min) * (i + 1) / (width - 1);
-        //     double y2 = y_min + (y_max - y_min) * (j + 1) / (height - 1);
-        //     mandelbrot_set[j * width + i] = mandelbrot(x1, y1, max_iter);
-        //     mandelbrot_set[(j + 1) * width + (i + 1)] = mandelbrot(x2, y2, max_iter);
-        // }
     }
 
     return mandelbrot_set;
@@ -115,10 +113,10 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
     // Fill the YUV image based on the Mandelbrot set values
     // Scan the pixels in 2x2 blocks to compute U and V values
     // #pragma omp parallel for schedule(dynamic, 1)
-    // #pragma omp parallel for schedule(dynamic, 64)
-    // #pragma omp parallel for collapse(2) schedule(guided, 2)
+    // #pragma omp parallel for schedule(static)
     // #pragma omp parallel for schedule(dynamic, 2)
-    #pragma omp parallel for schedule(static)
+    // #pragma omp parallel for schedule(dynamic, 64)
+    #pragma omp parallel for collapse(2) schedule(guided, 2)
     for (unsigned int j = 0; j < height; j += 2)
     {
         for (unsigned int i = 0; i < width; i += 2)

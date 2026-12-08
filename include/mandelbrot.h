@@ -24,6 +24,11 @@
 __attribute__((no_instrument_function))
 unsigned int mandelbrot(double c_real, double c_imag, unsigned int max_iter);
 
+typedef struct {
+  double real;
+  double imag;
+} complex_t;
+
 /**
  * @brief Fills an array with the Mandelbrot set values for a given region of the complex plane.
  *
@@ -77,7 +82,8 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set, unsigned int width,
  */
 typedef struct
 {
-  double complex center; /// The center of the region in the complex plane.
+  // double complex center; /// The center of the region in the complex plane.
+  complex_t center;
   double length;         /// The length of the region in the complex plane.
   unsigned int steps;    /// The number of steps to take to reach the next point in the trajectory.
 } TrajectoryPoint;
