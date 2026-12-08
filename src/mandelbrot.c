@@ -147,5 +147,5 @@ unsigned char *mandelbrotToYUV(unsigned int *mandelbrot_set,
     }
     return yuv_image;
 
-    
+
 }
